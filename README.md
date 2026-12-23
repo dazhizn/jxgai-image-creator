@@ -23,6 +23,25 @@
 
 ---
 
+## 界面预览
+
+<table>
+  <tr>
+    <td width="62%" align="center" valign="top">
+      <img src="assets/screenshots/image-params.png" alt="图片参数设置" width="100%">
+      <br>
+      <sub><b>图片参数设置</b> · 对齐方式、尺寸与比例缩放、内外边距、边框样式、替代文本与 HTML 输出</sub>
+    </td>
+    <td width="38%" align="center" valign="top">
+      <img src="assets/screenshots/edit-panel.png" alt="编辑图片面板" width="100%">
+      <br>
+      <sub><b>编辑图片</b> · 选择图片并输入修改要求，生成结果自动保存至知识库，可预览并插入当前笔记</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 安装
 
 ### 方式一：手动安装（推荐，无需构建）
