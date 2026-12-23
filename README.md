@@ -26,7 +26,7 @@
 ## 界面预览
 
 <p align="center">
-  <img src="assets/screenshots/panel-edit.png" alt="JXG GPT Image Creator 编辑图片面板" width="560">
+  <img src="assets/screenshots/panel-edit.png" alt="JXG GPT Image Creator 编辑图片面板" width="680">
 </p>
 
 <p align="center">
