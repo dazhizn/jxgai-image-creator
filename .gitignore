@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+main.js
+*.map
+build/
+dist/
+
+# obsidian runtime data
+data.json
+
+# test artifacts
+.obsidian-test-profile/
+.obsidian-test-profile2/
+obsidian-test-vault/
+test-output/
+.workbuddy/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

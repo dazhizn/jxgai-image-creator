@@ -1,0 +1,39 @@
+{
+	"name": "jxgai-image-creator",
+	"version": "2.0.7",
+	"description": "JXG GPT Image Creator — GPT Image generation and editing plugin for Obsidian",
+	"main": "main.js",
+	"private": true,
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc --noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"typecheck": "tsc --noEmit -skipLibCheck",
+		"lint": "eslint .",
+		"format": "prettier --write src/ test/",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"verify": "node scripts/verify-dist.mjs"
+	},
+	"keywords": [
+		"obsidian",
+		"gpt-image",
+		"image-generation"
+	],
+	"author": "JxgAI",
+	"license": "Apache-2.0",
+	"devDependencies": {
+		"@eslint/js": "^9.39.5",
+		"@types/node": "^22.15.17",
+		"esbuild": "^0.25.8",
+		"eslint": "^9.39.5",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-obsidianmd": "^0.4.2",
+		"globals": "^17.6.0",
+		"obsidian": "latest",
+		"prettier": "^3.3.3",
+		"tslib": "^2.4.0",
+		"typescript": "^5.5.2",
+		"typescript-eslint": "^8.68.0",
+		"vitest": "^3.2.4"
+	}
+}
