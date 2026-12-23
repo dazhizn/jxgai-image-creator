@@ -16,8 +16,8 @@
 
 /* ------------------------------ 侧边栏视图 ------------------------------ */
 
-.jxgai-view-content {
-	padding: 0 !important;
+.view-content.jxgai-view-content {
+	padding: 0;
 	height: 100%;
 }
 

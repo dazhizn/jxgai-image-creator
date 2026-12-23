@@ -1,9 +1,45 @@
 # JXG GPT Image Creator
 
-> 基于 Obsidian 的 GPT Image 图片生成与编辑插件 · 插件 ID：`jxgai-image-creator` · 版本：2.0.7
+> 基于 Obsidian 的 GPT Image 图片生成与编辑插件 · 插件 ID：`jxgai-image-creator` · 版本：2.0.8
 
 在 Obsidian 里完成「写提示词 → 生成 / 编辑图片 → 预览 → 保存到知识库 → 插入笔记」的完整流程。
 只聚焦 GPT Image，不包含聊天助手或其他图片平台；支持自定义 API 中转站，API Key 只保存在你本机的 Vault 中。
+
+---
+
+## English
+
+**JXG GPT Image Creator** is an Obsidian plugin focused on GPT Image generation and editing. It works with the official OpenAI API and any OpenAI-compatible API relay.
+
+### Features
+
+- Generate images from prompts and edit existing images (PNG / JPG / WebP) through `/images/generations` and `/images/edits`.
+- Three entry points: a dedicated sidebar panel, command palette commands, and generation from selected text in a note.
+- Results are saved to your vault automatically, can be previewed, and can be inserted into the current note as a native embed.
+- Configurable API Key, Base URL, model ID, output folder, default size and quality, display width, and request timeout.
+- Uses Obsidian theme variables for light and dark themes.
+
+### Installation
+
+1. Open **Settings → Community plugins → Browse**, search for **JXG GPT Image Creator**, and install it.
+2. For a manual installation, copy `main.js`, `manifest.json`, and `styles.css` into `<vault>/.obsidian/plugins/jxgai-image-creator/`, then enable the plugin in **Settings → Community plugins**.
+
+### Usage
+
+1. Open **Settings → JXG GPT Image Creator** and enter your API Key, Base URL, and model ID. Use **Refresh model list** to fetch available models from the configured endpoint.
+2. Open the sidebar with the ribbon icon or the command **Open image creator panel**.
+3. In the Generate tab, enter a prompt and click **Generate image** (or press `Ctrl`/`Cmd + Enter`). The image is saved to your vault automatically; preview it and insert it into the current note.
+4. In the Edit tab, select an image from your vault, describe the changes you want, and generate. Select an image in a note and run **Edit current image** to start from that image.
+
+### Privacy and network
+
+- The plugin sends requests only to the API endpoint you configure.
+- Your API Key and settings are stored locally in `<vault>/.obsidian/plugins/jxgai-image-creator/data.json`.
+- These requests are the plugin's only network activity; it has no telemetry, analytics, accounts, or remote code loading.
+
+### License
+
+Apache License 2.0. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for details.
 
 ---
 
