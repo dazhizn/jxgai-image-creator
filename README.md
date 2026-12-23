@@ -25,20 +25,13 @@
 
 ## 界面预览
 
-<table>
-  <tr>
-    <td width="62%" align="center" valign="top">
-      <img src="assets/screenshots/image-params.png" alt="图片参数设置" width="100%">
-      <br>
-      <sub><b>图片参数设置</b> · 对齐方式、尺寸与比例缩放、内外边距、边框样式、替代文本与 HTML 输出</sub>
-    </td>
-    <td width="38%" align="center" valign="top">
-      <img src="assets/screenshots/edit-panel.png" alt="编辑图片面板" width="100%">
-      <br>
-      <sub><b>编辑图片</b> · 选择图片并输入修改要求，生成结果自动保存至知识库，可预览并插入当前笔记</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/screenshots/panel-edit.png" alt="JXG GPT Image Creator 编辑图片面板" width="420">
+</p>
+
+<p align="center">
+  <sub><b>JXG GPT Image Creator</b> · 选择图片并填写修改要求，结果自动保存至知识库，可预览并插入当前笔记</sub>
+</p>
 
 ---
 
