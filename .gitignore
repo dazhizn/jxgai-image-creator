@@ -23,3 +23,6 @@ test-output/
 .DS_Store
 Thumbs.db
 *.log
+
+# screenshot sidecar cache
+*.miora

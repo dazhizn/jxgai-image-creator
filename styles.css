@@ -916,6 +916,23 @@ textarea.jxgai-prompt:focus {
 
 /* ------------------------------ 设置页面 ------------------------------ */
 
+/* 1.13+ 声明式设置：自定义行占满整行、去掉默认列表行样式 */
+.setting-item.jxgai-settings-brand-row,
+.setting-item.jxgai-settings-note-row {
+	display: block;
+	padding: 0;
+	border: none;
+	background-color: transparent;
+}
+
+.setting-item.jxgai-settings-brand-row .jxgai-settings-brand {
+	margin-bottom: 6px;
+}
+
+.setting-item-description .jxgai-url-hint {
+	margin: 4px 0 0;
+}
+
 .jxgai-settings-brand {
 	display: flex;
 	flex-wrap: wrap;

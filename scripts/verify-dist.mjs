@@ -24,6 +24,7 @@ for (const file of [
 	'styles.css',
 	'assets/logo.svg',
 	'README.md',
+	'README.zh-CN.md',
 	'LICENSE',
 	'NOTICE',
 	'package.json',
@@ -124,7 +125,12 @@ if (notice.includes('MIT License') && notice.includes('Copyright (c) 2024 TarsLa
 	ok('NOTICE 保留 MIT 部分的原始版权与许可声明')
 } else fail('NOTICE 缺少 MIT 部分的原始版权与许可声明')
 
-console.log('\n7. 清理检查')
+console.log('\n7. README 语言')
+const readme = read('README.md')
+if (/[\u4e00-\u9fff]/.test(readme)) fail('README.md 含中文字符（社区要求英文 README；中文说明放入 README.zh-CN.md）')
+else ok('README.md 为纯英文正文（中文见 README.zh-CN.md）')
+
+console.log('\n8. 清理检查')
 for (const file of ['data.json', 'src/providers/gemini.ts', 'src/providers/gptImage.ts']) {
 	if (existsSync(resolve(root, file))) fail(`不应存在：${file}`)
 }
