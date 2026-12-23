@@ -286,6 +286,16 @@ JxgAI_ImageCreator/
 
 ---
 
+## 免责声明
+
+- 本项目为独立开发的第三方 Obsidian 插件，与 OpenAI、Obsidian 官方**无任何关联、合作或背书关系**。
+- 插件中的 “GPT Image”“GPT” 仅用于说明所调用的图像生成 / 编辑 API 能力；“OpenAI”“GPT”“Obsidian” 等名称与标识归其各自权利人所有。
+- 插件运行时只向你自行配置的 API 地址（以及接口返回的图片 URL）发起请求；API Key 与生成内容仅保存在你本地的 Vault 中，详见上方 [隐私说明](#隐私说明)。
+
+*Disclaimer: This is an independent third-party plugin, not affiliated with, endorsed by, or sponsored by OpenAI or Obsidian. "GPT", "GPT Image", "OpenAI" and "Obsidian" are trademarks of their respective owners.*
+
+---
+
 ## 许可证
 
 - 本项目采用 **Apache License 2.0**，完整许可文本见 [LICENSE](./LICENSE)；第三方版权声明见 [NOTICE](./NOTICE)。
