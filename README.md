@@ -1,8 +1,20 @@
-# JXG GPT Image Creator
+<p align="center">
+  <img src="assets/logo.svg" alt="JXG GPT Image Creator logo" width="92">
+</p>
+
+<h1 align="center">JXG GPT Image Creator</h1>
+
+<p align="center"><strong>JXG · 觉醒谷</strong> — an Obsidian plugin for GPT Image generation and editing.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.0.9-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 2.0.9">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="License Apache 2.0">
+  <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 or later">
+</p>
 
 English · [Chinese (Simplified)](./README.zh-CN.md)
 
-> An Obsidian plugin for GPT Image generation and editing · Plugin ID: `jxgai-image-creator` · Version: 2.0.9
+> Plugin ID: `jxgai-image-creator` · Version: 2.0.9
 
 JXG GPT Image Creator covers the full workflow inside Obsidian: write a prompt, generate or edit an image, preview it, save it to your vault, and insert it into a note. It focuses on GPT Image only — no chat assistant and no other image providers. It works with the official OpenAI API and any OpenAI-compatible API relay, and your API Key stays in your local vault.
 

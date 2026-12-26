@@ -1,8 +1,20 @@
-# JXG GPT Image Creator
+<p align="center">
+  <img src="assets/logo.svg" alt="JXG GPT Image Creator 图标" width="92">
+</p>
+
+<h1 align="center">JXG GPT Image Creator</h1>
+
+<p align="center"><strong>JXG · 觉醒谷</strong> — 基于 Obsidian 的 GPT Image 图片生成与编辑插件。</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.0.9-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 2.0.9">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="Apache 2.0 协议">
+  <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 及以上">
+</p>
 
 [English](./README.md) · 简体中文
 
-> 基于 Obsidian 的 GPT Image 图片生成与编辑插件 · 插件 ID：`jxgai-image-creator` · 版本：2.0.9
+> 插件 ID：`jxgai-image-creator` · 版本：2.0.9
 
 在 Obsidian 里完成「写提示词 → 生成 / 编辑图片 → 预览 → 保存到知识库 → 插入笔记」的完整流程。
 只聚焦 GPT Image，不包含聊天助手或其他图片平台；支持自定义 API 中转站，API Key 只保存在你本机的 Vault 中。
