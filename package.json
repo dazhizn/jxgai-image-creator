@@ -1,6 +1,6 @@
 {
 	"name": "jxgai-image-creator",
-	"version": "2.0.9",
+	"version": "2.0.10",
 	"description": "JXG GPT Image Creator — GPT Image generation and editing plugin for Obsidian",
 	"main": "main.js",
 	"private": true,
@@ -12,7 +12,8 @@
 		"format": "prettier --write src/ test/",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"verify": "node scripts/verify-dist.mjs"
+		"verify": "node scripts/verify-dist.mjs",
+		"render:installers": "node scripts/render-installers.mjs"
 	},
 	"keywords": [
 		"obsidian",

@@ -4,7 +4,7 @@ import { buildImageLink, isEditableImagePath, sanitizeVaultFolder } from '../cor
 import { getModelProfile, MODEL_PRESETS, type SelectOption } from '../core/models'
 import { ERROR_MESSAGES, ImageCreatorError, toImageCreatorError } from '../core/errors'
 import { isApiConfigured } from '../settings'
-import { saveImageToVault } from '../storage/imageStore'
+import { importLocalImageToVault, saveImageToVault } from '../storage/imageStore'
 import type JxgImageCreatorPlugin from '../main'
 import { ICON_ID } from './icon'
 import { ImagePickerModal } from './imagePickerModal'
@@ -512,13 +512,54 @@ export class ImageCreatorView extends ItemView {
 		const text = empty.createDiv({ cls: 'jxgai-edit-empty-text' })
 		setIcon(text.createSpan({ cls: 'jxgai-edit-empty-icon' }), 'image-plus')
 		text.createSpan({ text: '还没有选择要编辑的图片' })
-		empty.createDiv({ cls: 'jxgai-edit-empty-hint', text: '支持 Vault 中的 PNG、JPG、WebP 图片' })
-		const pickBtn = empty.createEl('button', {
+		empty.createDiv({ cls: 'jxgai-edit-empty-hint', text: '支持 Vault 或本地图片（PNG、JPG、WebP）' })
+		const btnRow = empty.createDiv({ cls: 'jxgai-edit-empty-actions' })
+		const pickBtn = btnRow.createEl('button', {
 			cls: 'jxgai-small-btn',
 			text: '选择图片',
-			attr: { type: 'button' }
+			attr: { type: 'button', title: '从当前知识库（Vault）中选择图片' }
+		})
+		const uploadBtn = btnRow.createEl('button', {
+			cls: 'jxgai-small-btn jxgai-btn-upload',
+			text: '本地上传',
+			attr: { type: 'button', title: '从电脑本地选择图片，自动导入知识库后用于编辑' }
 		})
 		this.registerDomEvent(pickBtn, 'click', () => this.openImagePicker())
+		this.registerDomEvent(uploadBtn, 'click', () => this.openLocalImagePicker())
+	}
+
+	/** 通过系统文件对话框选择本地图片，导入 Vault 附件目录后设为待编辑图片。 */
+	private openLocalImagePicker(): void {
+		const input = activeDocument.body.createEl('input', {
+			type: 'file',
+			cls: 'jxgai-hidden-file-input',
+			attr: { accept: '.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp' }
+		})
+
+		const cleanup = (): void => {
+			input.remove()
+		}
+
+		input.addEventListener('cancel', cleanup, { once: true })
+		input.addEventListener('change', () => {
+			const picked = input.files?.[0]
+			void (async () => {
+				try {
+					if (!picked || !this.rootEl?.isConnected) return
+					const bytes = await picked.arrayBuffer()
+					const file = await importLocalImageToVault(this.app, picked.name, bytes)
+					this.setEditSource(file)
+					this.focusPrompt()
+					new Notice(`已导入本地图片：${file.path}`, 5000)
+				} catch (error) {
+					this.showError(error)
+				} finally {
+					cleanup()
+				}
+			})()
+		})
+
+		input.click()
 	}
 
 	private openImagePicker(): void {

@@ -5,6 +5,7 @@ import {
 	ensureFolder,
 	formatFileTimestamp,
 	getUniquePathInFolder,
+	importLocalImageToVault,
 	saveImageToVault
 } from '../src/storage/imageStore'
 import { pngBytes } from './helpers'
@@ -149,5 +150,44 @@ describe('saveImageToVault', () => {
 		const saved = await saveImageToVault(app, png(), { folder: '../outside/./x', now: NOW })
 		expect(saved.path).toBe('outside/x/jxgai-20261223-014732.png')
 		expect(vault.files.has('outside/x/jxgai-20261223-014732.png')).toBe(true)
+	})
+})
+
+describe('importLocalImageToVault', () => {
+	it('保留本地原文件名写入附件目录并自动建父目录', async () => {
+		const { app, vault, attachmentCalls } = makeApp('assets/attachments')
+		const file = await importLocalImageToVault(app, '我的图片.png', png().bytes)
+		expect(file.path).toBe('assets/attachments/我的图片.png')
+		expect(attachmentCalls).toEqual(['我的图片.png'])
+		expect(vault.createdFolders).toEqual(['assets', 'assets/attachments'])
+		expect(vault.files.get(file.path)?.byteLength).toBe(pngBytes().byteLength)
+	})
+
+	it('同名文件已存在时自动追加序号，不覆盖原文件', async () => {
+		const { app, vault } = makeApp('assets')
+		vault.folders.add('assets')
+		vault.files.set('assets/demo.webp', new ArrayBuffer(2))
+		const file = await importLocalImageToVault(app, 'demo.webp', png().bytes)
+		expect(file.path).toBe('assets/demo-2.webp')
+		expect(vault.files.get('assets/demo.webp')?.byteLength).toBe(2)
+	})
+
+	it('剥离路径目录与非法字符，防止路径穿越', async () => {
+		const { app } = makeApp('')
+		const file = await importLocalImageToVault(app, '../../a/b:测试?.jpeg', png().bytes)
+		expect(file.path).not.toContain('..')
+		expect(file.path.startsWith('assets')).toBe(false)
+		expect(file.name).toMatch(/\.jpeg$/)
+	})
+
+	it('非 PNG/JPG/WebP 扩展名或空文件直接拒绝', async () => {
+		const { app, vault } = makeApp()
+		await expect(importLocalImageToVault(app, 'a.gif', png().bytes)).rejects.toMatchObject({
+			code: 'UNSUPPORTED_IMAGE'
+		})
+		await expect(importLocalImageToVault(app, 'a.png', new ArrayBuffer(0))).rejects.toMatchObject({
+			code: 'UNSUPPORTED_IMAGE'
+		})
+		expect(vault.files.size).toBe(0)
 	})
 })

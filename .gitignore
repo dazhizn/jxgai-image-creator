@@ -26,3 +26,6 @@ Thumbs.db
 
 # screenshot sidecar cache
 *.miora
+
+# local installer packaging
+.release-assets/

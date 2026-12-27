@@ -136,6 +136,33 @@ for (const file of ['data.json', 'src/providers/gemini.ts', 'src/providers/gptIm
 }
 ok('无残留的旧服务商代码与本地 data.json')
 
+console.log('\n9. 一键安装器一致性')
+import { createHash } from 'node:crypto'
+const sha256File = (name) => createHash('sha256').update(readFileSync(resolve(root, name))).digest('hex')
+for (const f of ['install/install-windows.bat', 'install/install-macos.command', 'install/install-windows.bat.tpl', 'install/install-macos.command.tpl', 'scripts/render-installers.mjs']) {
+	if (existsSync(resolve(root, f))) ok(`存在：${f}`)
+	else fail(`缺少安装器相关文件：${f}`)
+}
+const gaText = read('.gitattributes')
+if (gaText.includes('install/install-windows.bat -text')) ok('.gitattributes 保留 .bat CRLF（-text）')
+else fail('.gitattributes 缺少 install/install-windows.bat -text')
+const winBat = readFileSync(resolve(root, 'install/install-windows.bat'))
+if (winBat.includes(Buffer.from('\r\n'))) ok('install-windows.bat 为 CRLF 换行')
+else fail('install-windows.bat 不是 CRLF 换行')
+const batText = winBat.toString('utf8')
+const macText = read('install/install-macos.command')
+const hashes = { manifest: sha256File('manifest.json'), main: sha256File('main.js'), css: sha256File('styles.css') }
+for (const [label, text] of [['Windows', batText], ['macOS', macText]]) {
+	if (text.includes(`'${manifest.version}'`) || text.includes(`"${manifest.version}"`)) ok(`${label} 安装器版本号与 manifest 一致（${manifest.version}）`)
+	else fail(`${label} 安装器版本号与 manifest ${manifest.version} 不一致`)
+	if (text.includes(`'${manifest.id}'`) || text.includes(`"${manifest.id}"`)) ok(`${label} 安装器插件 ID 正确`)
+	else fail(`${label} 安装器插件 ID 不正确`)
+	for (const h of Object.values(hashes)) {
+		if (text.includes(h)) ok(`${label} 安装器包含匹配的 SHA256（${h.slice(0, 8)}…）`)
+		else fail(`${label} 安装器 SHA256 与当前构建产物不匹配，请运行 npm run render:installers ${manifest.version}`)
+	}
+}
+
 console.log('')
 if (failures > 0) {
 	console.error(`交付物自检失败：${failures} 项`)

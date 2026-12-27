@@ -4,17 +4,17 @@
 
 <h1 align="center">JXG GPT Image Creator</h1>
 
-<p align="center"><strong>JXG · 觉醒谷</strong> — an Obsidian plugin for GPT Image generation and editing.</p>
+<p align="center"><strong>JXG · Juexinggu</strong> — an Obsidian plugin for GPT Image generation and editing.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.9-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 2.0.9">
+  <img src="https://img.shields.io/badge/version-2.0.10-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 2.0.10">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="License Apache 2.0">
   <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 or later">
 </p>
 
 English · [Chinese (Simplified)](./README.zh-CN.md)
 
-> Plugin ID: `jxgai-image-creator` · Version: 2.0.9
+> Plugin ID: `jxgai-image-creator` · Version: 2.0.10
 
 JXG GPT Image Creator covers the full workflow inside Obsidian: write a prompt, generate or edit an image, preview it, save it to your vault, and insert it into a note. It focuses on GPT Image only — no chat assistant and no other image providers. It works with the official OpenAI API and any OpenAI-compatible API relay, and your API Key stays in your local vault.
 
@@ -22,7 +22,7 @@ JXG GPT Image Creator covers the full workflow inside Obsidian: write a prompt, 
 
 - **Dedicated GPT Image API configuration**: API Key (masked by default in settings), Base URL (official endpoint or any compatible relay), Model ID (any compatible model), output folder, default size, default quality, and request timeout.
 - **Image generation**: supports Chinese and English prompts, shows size / quality / count options based on model capabilities, handles both Base64 and URL responses from the API, and saves every result to your vault automatically.
-- **Image editing**: pick an existing image from your vault (PNG / JPG / WebP), describe the changes you want, and call the `/images/edits` endpoint. If your relay does not support editing, the plugin shows a clear error instead of faking success.
+- **Image editing**: pick an existing image from your vault or upload a local image from your computer (PNG / JPG / WebP), describe the changes you want, and call the `/images/edits` endpoint. Local uploads are copied into your vault attachment folder automatically. If your relay does not support editing, the plugin shows a clear error instead of faking success.
 - **Three entry points**:
   1. The ribbon icon (GPT Image creation) opens the dedicated sidebar panel.
   2. Three commands in the command palette (you can assign your own hotkeys).
@@ -44,17 +44,29 @@ JXG GPT Image Creator covers the full workflow inside Obsidian: write a prompt, 
 
 ## Installation
 
-### From the community plugin directory
+### Method 1: Community plugin directory (requires GitHub access)
 
 1. Open **Settings → Community plugins → Browse**.
 2. Search for **JXG GPT Image Creator** and click **Install**.
 3. Enable the plugin in **Settings → Community plugins**.
 
-### Manual installation
+### Method 2: One-click installer (recommended for regions without GitHub access)
 
-1. Copy `main.js`, `styles.css`, and `manifest.json` from this repository into `<your vault>/.obsidian/plugins/jxgai-image-creator/`.
-2. Restart or reload Obsidian, open **Settings → Community plugins**, and enable **JXG GPT Image Creator**.
-3. The ribbon icon (GPT Image creation) appears in the left sidebar; you can also search for **JXG GPT Image Creator** in the command palette.
+No GitHub access is needed. The installer downloads files from the CNB mirror, verifies their SHA256, locates your vault, installs the plugin, and enables it.
+
+- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxgai-image-creator/-/releases/download/2.0.10/install-windows.bat), fully quit Obsidian, and double-click it to run (if Windows SmartScreen warns, click **More info → Run anyway**).
+- **macOS**: download [jxg-installer-macos.zip](https://cnb.cool/dazhizn.ocg/jxgai-image-creator/-/releases/download/2.0.10/jxg-installer-macos.zip), extract it, and double-click `install-macos.command` (if prompted about an unverified developer, right-click → **Open**).
+
+Follow the prompts, then launch Obsidian. If the plugin is not enabled automatically, go to **Settings → Community plugins**, turn off restricted mode, and enable **JXG GPT Image Creator**.
+
+> The plugin itself works offline apart from the image API calls you configure; installing or updating it via the installer needs no proxy. Community market installation and in-app updates use GitHub. To update on a GitHub-blocked network, run the newer installer again — your plugin settings (`data.json`) are preserved. Desktop only; on iOS use the community market.
+
+### Method 3: Manual installation
+
+1. Download [jxgai-image-creator.zip from CNB](https://cnb.cool/dazhizn.ocg/jxgai-image-creator/-/releases/download/2.0.10/jxgai-image-creator.zip) or the `main.js`, `manifest.json`, and `styles.css` files from the [2.0.10 GitHub Release](https://github.com/dazhizn/jxgai-image-creator/releases/tag/2.0.10).
+2. Put `main.js`, `manifest.json`, and `styles.css` into `<your vault>/.obsidian/plugins/jxgai-image-creator/`.
+3. Restart or reload Obsidian, open **Settings → Community plugins**, and enable **JXG GPT Image Creator**.
+4. The ribbon icon (GPT Image creation) appears in the left sidebar; you can also search for **JXG GPT Image Creator** in the command palette.
 
 > Note: `assets/logo.svg` is the brand logo in the repository. The runtime icon is bundled into `main.js`, so you do not need to copy it.
 

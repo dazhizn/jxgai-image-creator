@@ -1,0 +1,12 @@
+branch:
+  - reg: ^main$
+    buttons:
+      - name: Sync GitHub Release assets
+        description: Download release assets from GitHub and upload them with installers to the CNB release
+        event: web_trigger_sync_release
+        inputs:
+          SYNC_TAG:
+            name: Version tag
+            type: input
+            required: true
+            default: "2.0.10"

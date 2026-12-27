@@ -1,0 +1,70 @@
+# Sync release assets from the canonical GitHub Release to CNB Releases.
+# GitHub is the source of truth: publish the GitHub Release first, then push
+# the same tag to CNB (tag_push) or use the manual button on the branch page.
+# The CNB release mirrors the plugin files plus Windows/macOS one-click
+# installers whose pinned SHA256 comes from the downloaded GitHub assets.
+
+$:
+  tag_push:
+    - stages:
+        - name: Download GitHub release assets and render installers
+          image: node:20
+          script:
+            - set -e
+            - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxgai-image-creator/releases/download/$CNB_BRANCH/$f"; done
+            - sha256sum main.js manifest.json styles.css
+            - node scripts/render-installers.mjs "$CNB_BRANCH" . .release-assets install
+            - cp ".release-assets/jxg-installer-macos-$CNB_BRANCH.zip" .release-assets/jxg-installer-macos.zip
+            - cp ".release-assets/jxgai-image-creator-$CNB_BRANCH.zip" .release-assets/jxgai-image-creator.zip
+            - printf 'JXG GPT Image Creator %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxgai-image-creator/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for API relay and privacy notes.\n' "$CNB_BRANCH" "$CNB_BRANCH" > release_body.md
+        - name: Ensure CNB release exists
+          type: git:release
+          options:
+            overlying: true
+            latest: true
+            descriptionFromFile: release_body.md
+        - name: Upload assets to CNB release
+          image: cnbcool/attachments:latest
+          settings:
+            tag: $CNB_BRANCH
+            attachments:
+              - ./main.js
+              - ./manifest.json
+              - ./styles.css
+              - ./install/install-windows.bat
+              - ./install/install-macos.command
+              - ./.release-assets/jxg-installer-macos.zip
+              - ./.release-assets/jxgai-image-creator.zip
+
+main:
+  web_trigger_sync_release:
+    - stages:
+        - name: Download GitHub release assets and render installers
+          image: node:20
+          script:
+            - set -e
+            - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxgai-image-creator/releases/download/$SYNC_TAG/$f"; done
+            - sha256sum main.js manifest.json styles.css
+            - node scripts/render-installers.mjs "$SYNC_TAG" . .release-assets install
+            - cp ".release-assets/jxg-installer-macos-$SYNC_TAG.zip" .release-assets/jxg-installer-macos.zip
+            - cp ".release-assets/jxgai-image-creator-$SYNC_TAG.zip" .release-assets/jxgai-image-creator.zip
+            - printf 'JXG GPT Image Creator %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxgai-image-creator/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for API relay and privacy notes.\n' "$SYNC_TAG" "$SYNC_TAG" > release_body.md
+        - name: Ensure CNB release exists
+          type: git:release
+          options:
+            overlying: true
+            latest: true
+            tag: $SYNC_TAG
+            descriptionFromFile: release_body.md
+        - name: Upload assets to CNB release
+          image: cnbcool/attachments:latest
+          settings:
+            tag: $SYNC_TAG
+            attachments:
+              - ./main.js
+              - ./manifest.json
+              - ./styles.css
+              - ./install/install-windows.bat
+              - ./install/install-macos.command
+              - ./.release-assets/jxg-installer-macos.zip
+              - ./.release-assets/jxgai-image-creator.zip

@@ -3,3 +3,6 @@
 *.jpg binary
 *.jpeg binary
 *.gif binary
+
+# Windows batch installer keeps CRLF in the repository so raw downloads are runnable
+install/install-windows.bat -text

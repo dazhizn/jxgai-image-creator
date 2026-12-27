@@ -7,14 +7,14 @@
 <p align="center"><strong>JXG · 觉醒谷</strong> — 基于 Obsidian 的 GPT Image 图片生成与编辑插件。</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.9-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 2.0.9">
+  <img src="https://img.shields.io/badge/version-2.0.10-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 2.0.10">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="Apache 2.0 协议">
   <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 及以上">
 </p>
 
 [English](./README.md) · 简体中文
 
-> 插件 ID：`jxgai-image-creator` · 版本：2.0.9
+> 插件 ID：`jxgai-image-creator` · 版本：2.0.10
 
 在 Obsidian 里完成「写提示词 → 生成 / 编辑图片 → 预览 → 保存到知识库 → 插入笔记」的完整流程。
 只聚焦 GPT Image，不包含聊天助手或其他图片平台；支持自定义 API 中转站，API Key 只保存在你本机的 Vault 中。
@@ -25,7 +25,7 @@
 
 - **专属 GPT Image API 配置**：API Key（界面默认掩码）、Base URL（可填官方或任意中转站）、Model ID（可自定义任意兼容模型）、保存目录、默认尺寸、默认质量、超时时间。
 - **图片生成**：支持中文 / 英文提示词，按模型能力显示尺寸、质量、数量选项；自动识别接口返回的 Base64 与 URL 图片，自动下载并保存到 Vault。
-- **图片编辑**：从 Vault 中选择已有图片（PNG / JPG / WebP），输入修改要求，调用 `/images/edits` 接口；中转站不支持编辑时给出明确中文提示，不伪造成功。
+- **图片编辑**：从 Vault 中选择已有图片，或点击「本地上传」直接从电脑本地导入图片（PNG / JPG / WebP，自动复制到知识库附件目录），输入修改要求，调用 `/images/edits` 接口；中转站不支持编辑时给出明确中文提示，不伪造成功。
 - **三种入口**
   1. 左侧 Ribbon 图标「GPT Image 创作」→ 打开独立侧边栏；
   2. 命令面板三条命令（可自行绑定快捷键）；
@@ -51,22 +51,31 @@
 
 ## 安装
 
-### 方式一：手动安装（推荐，无需构建）
+### 方式一：社区市场（需能访问 GitHub）
 
-1. 找到本仓库根目录下的 `main.js`、`styles.css`、`manifest.json` 三个文件（已构建完成）。
-2. 在你的 Vault 中创建目录：
+在 Obsidian 中打开「设置 → 第三方插件 → 浏览」，搜索 **JXG GPT Image Creator** 并安装、启用。
 
-   ```
-   <你的Vault>/.obsidian/plugins/jxgai-image-creator/
-   ```
+### 方式二：一键安装器（无代理 / 国内网络推荐）
 
-3. 把 `main.js`、`styles.css`、`manifest.json` 复制到该目录。
-4. 重启或重新加载 Obsidian → 打开 **设置 → 第三方插件** → 关闭安全模式（如尚未关闭）→ 找到 **JXG GPT Image Creator** 并启用。
-5. 左侧 Ribbon 出现新图标「GPT Image 创作」，或在命令面板搜索「JXG GPT Image Creator」。
+无需访问 GitHub。安装器从 CNB 镜像下载并校验 SHA256，自动定位 Vault、安装并启用插件：
+
+- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxgai-image-creator/-/releases/download/2.0.10/install-windows.bat)，完全退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
+- **macOS**：下载 [jxg-installer-macos.zip](https://cnb.cool/dazhizn.ocg/jxgai-image-creator/-/releases/download/2.0.10/jxg-installer-macos.zip)，解压后双击 `install-macos.command`（如提示未验证开发者，右键 → 打开）。
+
+运行后按提示选择 Vault。启动 Obsidian；若插件未自动启用，请到「设置 → 第三方插件」关闭受限模式并启用 **JXG GPT Image Creator**。
+
+> 插件使用图片 API 之外的配置与界面完全在本地，安装过程无需代理。社区市场安装与 Obsidian 内自动更新走 GitHub；无代理环境下更新时重新运行新版安装器即可（自动保留插件设置 `data.json`）。安装器仅支持桌面端，iOS 请使用社区市场（需代理）。
+
+### 方式三：手动安装
+
+1. 从 [CNB 安装包 jxgai-image-creator.zip](https://cnb.cool/dazhizn.ocg/jxgai-image-creator/-/releases/download/2.0.10/jxgai-image-creator.zip) 或 [GitHub 2.0.10 Release](https://github.com/dazhizn/jxgai-image-creator/releases/tag/2.0.10) 下载 `main.js`、`manifest.json`、`styles.css`。
+2. 在你的 Vault 中创建目录 `<你的Vault>/.obsidian/plugins/jxgai-image-creator/`，把三个文件复制进去。
+3. 重启或重新加载 Obsidian → 打开 **设置 → 第三方插件** → 关闭安全模式（如尚未关闭）→ 找到 **JXG GPT Image Creator** 并启用。
+4. 左侧 Ribbon 出现图标「GPT Image 创作」，或在命令面板搜索「JXG GPT Image Creator」。
 
 > 提示：`assets/logo.svg` 是仓库中的品牌 Logo，运行时图标已内置于 `main.js`，安装时无需复制。
 
-### 方式二：从源码构建
+### 从源码构建
 
 ```bash
 npm install
